@@ -17,6 +17,37 @@ def criar_tabela():
     conexao.commit()
     conexao.close()
 
+def cadastrar_livro(titulo, autor, ano_publicacao, genero):
+    conexao = criar_conexao()
+    cursor = conexao.cursor()
+    cursor.execute("INSERT INTO livros (titulo, autor, ano_publicacao, genero) VALUES (?, ?, ?, ?)",
+     (titulo, autor, ano_publicacao, genero,))
+
+    ultimo_id = cursor.lastrowid
+
+    conexao.commit()
+    conexao.close()
+
+    return ultimo_id
+
+def listar_livros():
+    conexao = criar_conexao()
+    cursor = conexao.cursor()
+    cursor.execute("""SELECT * FROM livros""")
+    lista = cursor.fetchall()
+    conexao.close()
+
+    return lista
+
+
 if __name__ == "__main__":
     criar_tabela()
     print("Banco e Tabela criados com sucesso!")
+    novo_id = cadastrar_livro("IT", "Stephen King", 1986, "Romance/Terror")
+    print(f"Livro cadastrado com sucesso! O ID gerado foi: {novo_id}")
+    
+    mostrar_lista = listar_livros()
+    
+    print("--- Livros Cadastrados ---" )
+    for livro in mostrar_lista:
+        print(f"ID: {livro[0]} | Título: {livro[1]} | Autor: {livro[2]} | Ano de Publicação: {livro[3]} | Gênero: {livro[4]}")
