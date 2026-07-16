@@ -39,15 +39,38 @@ def listar_livros():
 
     return lista
 
+def buscar_por_titulo(valor_digitado): 
+    conexao = criar_conexao()
+    cursor = conexao.cursor()
+    termo = f"%{valor_digitado}%"
+    cursor.execute("SELECT * FROM livros WHERE titulo LIKE ?", (termo,))
+    resultado = cursor.fetchall()
+    conexao.close()
+    return resultado
+
+def buscar_por_autor(valor_digitado):
+    conexao = criar_conexao()
+    cursor = conexao.cursor()
+    termo = f"%{valor_digitado}%"
+    cursor.execute("SELECT * FROM livros WHERE autor LIKE ?", (termo,))
+    resultado = cursor.fetchall()
+    conexao.close()
+    return resultado
+
 
 if __name__ == "__main__":
     criar_tabela()
     print("Banco e Tabela criados com sucesso!")
-    novo_id = cadastrar_livro("IT", "Stephen King", 1986, "Romance/Terror")
-    print(f"Livro cadastrado com sucesso! O ID gerado foi: {novo_id}")
+    #novo_id = cadastrar_livro("Coraline", "Neil Gaiman", 2002, "Fantasia Sombria/Terror Infantil")
+    #print(f"Livro cadastrado com sucesso! O ID gerado foi: {novo_id}")
     
     mostrar_lista = listar_livros()
     
     print("--- Livros Cadastrados ---" )
     for livro in mostrar_lista:
+        print(f"ID: {livro[0]} | Título: {livro[1]} | Autor: {livro[2]} | Ano de Publicação: {livro[3]} | Gênero: {livro[4]}")
+
+    print("---"*20)
+    buscar = buscar_por_autor('king')
+    for livro in buscar:
         print(f"ID: {livro[0]} | Título: {livro[1]} | Autor: {livro[2]} | Ano de Publicação: {livro[3]} | Gênero: {livro[4]}")
