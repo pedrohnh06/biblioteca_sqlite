@@ -81,7 +81,14 @@ def remover_livro(livro_id):
     else:
         return f"Nenhum livro encontrado com esse ID"
 
+def listar_livros_ordenados(coluna, ordem):
+    conexao = criar_conexao()
+    cursor = conexao.cursor()
+    cursor.execute(f"SELECT * FROM livros ORDER BY {coluna} {ordem}, ano_publicacao ASC")
+    tabela_ordenada = cursor.fetchall()
+    conexao.close()
 
+    return tabela_ordenada
 
 if __name__ == "__main__":
     criar_tabela()
@@ -91,17 +98,22 @@ if __name__ == "__main__":
 
     #print(atualizar_livro("genero", 1, "Aventura"))
 
-    print(remover_livro(7))
+    #print(remover_livro(7))
 
-    mostrar_lista = listar_livros()
+    #mostrar_lista = listar_livros()
     
-    print("--- Livros Cadastrados ---" )
-    for livro in mostrar_lista:
-        print(f"ID: {livro[0]} | Título: {livro[1]} | Autor: {livro[2]} | Ano de Publicação: {livro[3]} | Gênero: {livro[4]}")
+    #print("--- Livros Cadastrados ---" )
+    #for livro in mostrar_lista:
+     #   print(f"ID: {livro[0]} | Título: {livro[1]} | Autor: {livro[2]} | Ano de Publicação: {livro[3]} | Gênero: {livro[4]}")
 
     print("---"*20)
     #buscar = buscar_por_autor('king')
     #for livro in buscar:
     #    print(f"ID: {livro[0]} | Título: {livro[1]} | Autor: {livro[2]} | Ano de Publicação: {livro[3]} | Gênero: {livro[4]}")
+
+    livros = listar_livros_ordenados("genero", "ASC")
+    for livro in livros:
+        print(f"ID: {livro[0]} | Título: {livro[1]} | Autor: {livro[2]} | Ano de Publicação: {livro[3]} | Gênero: {livro[4]}")
+
 
     
