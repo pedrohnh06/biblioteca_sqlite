@@ -57,13 +57,42 @@ def buscar_por_autor(valor_digitado):
     conexao.close()
     return resultado
 
+def atualizar_livro(coluna, livro_id, novo_valor):
+    conexao = criar_conexao()
+    cursor = conexao.cursor()
+    cursor.execute(f"UPDATE livros SET {coluna} = ? WHERE id = ?", (novo_valor, livro_id,))
+    msg = cursor.rowcount
+    conexao.commit()
+    conexao.close()
+    if msg > 0:
+        return f"{msg} Livro Atualizado com Sucesso!"
+    else:
+        return f"Nenhum livro encontrado com esse ID"
+
+def remover_livro(livro_id):
+    conexao = criar_conexao()
+    cursor = conexao.cursor()
+    cursor.execute("DELETE FROM livros WHERE id = ?", (livro_id,))
+    msg = cursor.rowcount
+    conexao.commit()
+    conexao.close()
+    if msg > 0:
+        return f"{msg} Livro removido com sucesso!"
+    else:
+        return f"Nenhum livro encontrado com esse ID"
+
+
 
 if __name__ == "__main__":
     criar_tabela()
     print("Banco e Tabela criados com sucesso!")
     #novo_id = cadastrar_livro("Coraline", "Neil Gaiman", 2002, "Fantasia Sombria/Terror Infantil")
     #print(f"Livro cadastrado com sucesso! O ID gerado foi: {novo_id}")
-    
+
+    #print(atualizar_livro("genero", 1, "Aventura"))
+
+    print(remover_livro(7))
+
     mostrar_lista = listar_livros()
     
     print("--- Livros Cadastrados ---" )
@@ -71,6 +100,8 @@ if __name__ == "__main__":
         print(f"ID: {livro[0]} | Título: {livro[1]} | Autor: {livro[2]} | Ano de Publicação: {livro[3]} | Gênero: {livro[4]}")
 
     print("---"*20)
-    buscar = buscar_por_autor('king')
-    for livro in buscar:
-        print(f"ID: {livro[0]} | Título: {livro[1]} | Autor: {livro[2]} | Ano de Publicação: {livro[3]} | Gênero: {livro[4]}")
+    #buscar = buscar_por_autor('king')
+    #for livro in buscar:
+    #    print(f"ID: {livro[0]} | Título: {livro[1]} | Autor: {livro[2]} | Ano de Publicação: {livro[3]} | Gênero: {livro[4]}")
+
+    
