@@ -1,10 +1,10 @@
-from database import listar_livros_ordenados
-from database import remover_livro
-from database import atualizar_livro
-from database import buscar_por_titulo
-from database import buscar_por_autor
-from database import listar_livros
-from database import cadastrar_livro
+from repository import listar_livros_ordenados
+from repository import remover_livro
+from repository import atualizar_livro
+from repository import buscar_por_titulo
+from repository import buscar_por_autor
+from repository import listar_livros
+from repository import cadastrar_livro
 
 while True:
     print("="*30)
@@ -38,20 +38,20 @@ while True:
     elif escolha == 2: 
         print("--- Livros Cadastrados ---" )
         mostrar_lista = listar_livros()
-        for livro in mostrar_lista: 
-            print(f"ID: {livro[0]} | Título: {livro[1]} | Autor: {livro[2]} | Ano de Publicação: {livro[3]} | Gênero: {livro[4]}")
+        for livro in mostrar_lista:
+            print(livro)
     
     elif escolha == 3:
         title = input("Por qual título você deseja buscar? ")
         buscar = buscar_por_titulo(title)
         for livro in buscar:
-            print(f"ID: {livro[0]} | Título: {livro[1]} | Autor: {livro[2]} | Ano de Publicação: {livro[3]} | Gênero: {livro[4]}")
+            print(livro)
 
     elif escolha == 4:
         autor = input("Deseja buscar por livros de qual autor? ")
         buscar = buscar_por_autor(autor)
         for livro in buscar: 
-            print(f"ID: {livro[0]} | Título: {livro[1]} | Autor: {livro[2]} | Ano de Publicação: {livro[3]} | Gênero: {livro[4]}")
+            print(livro)
     
     elif escolha == 5:
         alterar = input("O que deseja alterar: ").lower().strip()
@@ -73,12 +73,45 @@ while True:
             continue
 
     elif escolha == 7:
-        ordenar_por = input("Deseja ordenar por qual coluna? ").strip().lower()
-        forma = input("Em ordem Decrescente(DES) ou Crescente(ASC?").upper().strip()
-        livros = listar_livros_ordenados(ordenar_por, forma)
+        print("Deseja ordenar por qual coluna?")
+        print("1 - Titulo")
+        print("2 - Autor")
+        print("3 - Ano de publicação")
+        print("4 - Gênero")
+        result = input("Digite o número correspondente: ").strip()
+        print("Em qual ordem: \n 1 - Crescente(ASC)\n 2 - Decrescente(DES)")
+        result_b = input("Digite o número correspondente: ").strip()
+        try:
+            result = int(result)
+            result_b = int(result_b)
+        except ValueError:
+            print("Valor inválido. Por favor, digite apenas números inteiros.")
+            continue
+
+        if result_b == 1:
+            ordem = "ASC"
+        elif result_b == 2:
+            ordem = "DESC"
+
+        if result == 1:
+            coluna = "titulo"
+
+        elif result == 2:
+            coluna = "autor"
+
+        elif result == 3:
+            coluna = "ano_publicacao"
+
+        elif result == 4:
+            coluna = "genero"
+
+        livros = listar_livros_ordenados(coluna, ordem)
         for livro in livros: 
-            print(f"ID: {livro[0]} | Título: {livro[1]} | Autor: {livro[2]} | Ano de Publicação: {livro[3]} | Gênero: {livro[4]}")
+                print(livro)
+
 
     elif escolha == 0:
         print("Programa encerrado")
         break
+
+        
