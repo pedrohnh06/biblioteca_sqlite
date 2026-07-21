@@ -5,6 +5,10 @@ def criar_conexao():
     return conexao
 
 def criar_tabela():
+    """
+    Cria a tabela 'livros' no banco de dados, caso ela ainda não exista.
+    Define as colunas e os tipos de dados necessários.
+    """
     conexao = criar_conexao()
     cursor = conexao.cursor()
 
@@ -14,8 +18,6 @@ def criar_tabela():
     autor TEXT NOT NULL,
     ano_publicacao INTEGER,
     genero TEXT)""")
+    
     conexao.commit()
     conexao.close()
-
-
-    
