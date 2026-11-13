@@ -1,0 +1,25 @@
+# Bytecode e caches do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambientes virtuais
+venv/
+.venv/
+env/
+
+# Banco de dados local
+*.db
+*.sqlite3
+biblioteca.db
+
+# Arquivos de ambiente e variáveis secretas
+.env
+
+# Configurações de editores
+.vscode/
+.idea/
+
+# Arquivos do sistema operacional
+Thumbs.db
+.DS_Store
