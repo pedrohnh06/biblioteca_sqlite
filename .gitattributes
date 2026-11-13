@@ -1,2 +1,7 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Bytecode e caches do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Banco de dados local
+.biblioteca.db
